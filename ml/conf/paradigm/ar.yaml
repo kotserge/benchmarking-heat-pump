@@ -1,0 +1,9 @@
+# Autoregressive: teacher-forced windows for training, self-starting rollout for
+# validation every `rollout_every_n_epochs` and at the end.
+name: ar
+rollout_every_n_epochs: 10
+rollout_trajectories: null # cap on rolled-out val trajectories; null = all
+# `background`: uniform day-0 state, prepended as a virtual frame | `data`: first t_in frames
+rollout_seed: background
+# Scored snapshots: `last4` = the final annual cycle | `all` = every predicted snapshot
+eval_snapshots: last4

@@ -1,0 +1,9 @@
+doi: doi:10.18419/darus-2986
+dataverse_url: https://darus.uni-stuttgart.de
+version: '8.0'
+files:
+- name: 2D_DarcyFlow_beta1.0_Train.hdf5
+  directory: 2D/DarcyFlow
+  file_id: 133219
+  size: 1310724488
+  md5: 81694ed31306ff2e5f6b76349b0b4389

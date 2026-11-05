@@ -1,0 +1,18 @@
+# @package model
+# CNO on PDEBench 2D Darcy: the authors' Darcy configuration (arXiv 2302.01178v3
+# Table 12 + CNO2d_classic/TrainCNO.py).
+training:
+  optimizer:
+    name: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-6
+  scheduler:
+    name: step
+    step_size: 10
+    gamma: 0.98
+  loss: l1rel
+  batch_size: 16
+  epochs: 1000
+
+# Inputs and labels to [0,1] from train-set constants; band-limited activations assume it
+normalization: minmax

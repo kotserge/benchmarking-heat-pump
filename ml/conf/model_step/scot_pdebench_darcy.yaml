@@ -1,0 +1,23 @@
+# @package model
+# scOT on PDEBench 2D Darcy: the Poseidon paper's from-scratch recipe (arXiv
+# 2405.19101 SM C.2); differs from the canonical block in batch size and warmup start.
+training:
+  optimizer:
+    name: adamw
+    lr: 5.0e-4
+    weight_decay: 1.0e-6
+  scheduler:
+    name: warmup_cosine
+    # base/20 start: the epoch-granular equivalent of Poseidon's per-step ramp
+    warmup_epochs: 20
+    warmup_start_lr: 2.5e-5
+    max_epochs: ${..epochs}
+  loss: l1rel
+  batch_size: 16 # memory-bound at 44M (published: 40 per GPU)
+  epochs: 400
+  gradient_clip:
+    value: 5.0
+    algorithm: norm
+
+# Not minmax: a constant coefficient field maps to 0, where scOT's attention has no gradient
+normalization: zscore

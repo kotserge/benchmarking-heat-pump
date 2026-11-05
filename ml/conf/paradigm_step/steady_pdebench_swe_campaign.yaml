@@ -1,0 +1,4 @@
+# @package paradigm
+# The file has no coefficient fields, so the input is the trajectory's t = 0 frame;
+# without this the steady view has zero input channels and model build raises.
+input_source: initial_state

@@ -1,0 +1,7 @@
+# Step 3: scaled-up domain (2560 x 2560). Paths are repo-root relative.
+name: step3
+train_file: datasets/heat-pumps/step3_train.h5
+test_file: datasets/heat-pumps/step3_test.h5
+# null: use step3_test_labeled.h5 beside the test file if present; a set path must exist
+test_labeled_file: null
+metric_set: heat_pumps  # the official benchmark set (ml.metrics.METRIC_SETS)

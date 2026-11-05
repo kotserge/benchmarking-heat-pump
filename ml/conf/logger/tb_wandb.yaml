@@ -1,0 +1,5 @@
+# TensorBoard + W&B together: remote dashboards plus local logs.
+defaults:
+  - wandb
+
+tensorboard: true

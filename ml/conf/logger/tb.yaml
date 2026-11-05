@@ -1,0 +1,3 @@
+# Local TensorBoard only, the default (no external account); logs land at <run_dir>/tb/.
+tensorboard: true
+wandb: null

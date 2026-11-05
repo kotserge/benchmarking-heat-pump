@@ -1,0 +1,4 @@
+# @package paradigm
+# Darcy: one-shot coefficient -> steady-solution map, a single snapshot, all scored.
+target_snapshots: 1
+eval_snapshots: all

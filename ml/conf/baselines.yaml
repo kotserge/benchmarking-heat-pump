@@ -1,0 +1,8 @@
+# The trivial reference predictions a cell's number is read against, e.g.
+#   ml-baselines step=pdebench_swe_campaign paradigm=steady
+# Composes the run config, so baselines share the cells' split, step files, metric set
+# and paradigm policy. Pass `model=<name>` for steps with `eval_snapshots: all`: a
+# data-seeded rollout consumes `model.window.t_in` stored frames first.
+defaults:
+  - config
+  - _self_

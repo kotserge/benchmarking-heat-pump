@@ -1,0 +1,25 @@
+# Evaluate one trained run: compose the same identity as ml-train, e.g.
+#   ml-eval step=step1 model=debug_cnn paradigm=steady seed=0
+# The run's config snapshot stays authoritative; this config carries eval knobs only.
+defaults:
+  - step: step1
+  - model: debug_cnn
+  - paradigm: steady
+  # `wandb` / `tb_wandb` mirror the results to W&B as a `job_type=eval` run; `tb` does not
+  - logger: tb
+  # Same specialization as ml-train, so eval reads the run's paradigm knobs
+  - optional paradigm_step: ${paradigm}_${step}
+  - _self_
+
+seed: 0
+runs_root: runs
+
+eval:
+  checkpoint: best # or: last
+  device: cpu # or: cuda
+  # Forward batch on one device (memory only); null = the global batch (steady) / 1 (AR)
+  batch_size: null
+  predictions: test # none | test | all
+  train: false # also score the training split (expensive, diagnostic only)
+  limit: null # dev knob: first n trajectories per split (recorded in the results)
+  run_dir: null # explicit run-directory override (bypasses the composed identity)

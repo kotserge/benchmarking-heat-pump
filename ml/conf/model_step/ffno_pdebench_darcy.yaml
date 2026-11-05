@@ -1,0 +1,22 @@
+# @package model
+# FFNO on PDEBench 2D Darcy: the authors' own recipe (fourierflow
+# experiments/torus_li/markov/*/config.yaml).
+training:
+  optimizer:
+    name: adamw
+    lr: 2.5e-3 # relies on the block's gain-0.1 init and feedforward weight norm
+    weight_decay: 1.0e-4
+  scheduler:
+    name: warmup_cosine
+    # One half-rate warmup epoch: the epoch-granular equivalent of upstream's 500 steps
+    warmup_epochs: 1
+    warmup_start_lr: 1.25e-3
+    max_epochs: ${..epochs}
+  loss: l2rel
+  batch_size: 4 # 24 layers x width 312 at 128^2 OOMs a 40 GB card above this
+  epochs: 101
+  # Unclipped: overrides the canonical block's elementwise clip at 0.1
+  gradient_clip: null
+
+# Unlike fourierflow (inputs only, loss on decoded predictions), targets are z-scored too
+normalization: zscore

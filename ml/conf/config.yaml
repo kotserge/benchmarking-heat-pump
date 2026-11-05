@@ -1,0 +1,53 @@
+# One benchmark training run: compose step x model x paradigm, e.g.
+#   ml-train step=step2 model=debug_cnn paradigm=steady seed=1
+defaults:
+  - step: step1
+  - model: debug_cnn
+  - paradigm: steady
+  - logger: tb
+  # Per-(model, step) specialization for grid-dependent architectures; absent files are skipped
+  - optional model_step: ${model}_${step}
+  # Per-(paradigm, step) specialization: data-seeded rollouts or all-snapshot scoring (PDEBench)
+  - optional paradigm_step: ${paradigm}_${step}
+  - _self_
+
+# Run _______
+
+# `seed` drives init and shuffling; `split_seed` alone draws the validation carve-out
+seed: 0
+split_seed: 0
+val_fraction: 0.2
+num_workers: 4
+normalization: minmax
+
+# Parameter budget _______
+
+# Trainable parameters: target_params ± tolerance (fraction); opt out with `budget_check: false`
+budget:
+  target_params: 44000000
+  tolerance: 0.10
+
+# Trainer _______
+
+trainer:
+  accelerator: auto
+  # Device count or list (e.g. [0,1]); >1 runs DDP and divides the global batch; `auto`/-1 raise
+  devices: 1
+  # Second divisor of the global batch: global = per-device x devices x accumulation
+  accumulate_grad_batches: 1
+  deterministic: false
+  progress_bar: true
+  # Abort past this multiple of the opening training loss (NaN/inf always abort); null disables
+  divergence_factor: 1.0e4
+  # off: fresh (raises if last.ckpt exists) | auto: continue last.ckpt | a checkpoint path
+  resume: "off" # quoted: YAML reads a bare `off` as False
+  # Absolute cap on optimizer steps; -1 leaves the epoch horizon in charge (hardware probes only)
+  max_steps: -1
+  precision: 32-true # Lightning: 32-true | bf16-mixed | 16-mixed
+  float32_matmul_precision: high # highest (strict IEEE fp32) | high | medium (TF32 on A100+)
+  cudnn_benchmark: false # autotune conv algorithms; worth it for fixed shapes
+
+# Run storage _______
+
+# Run identities live at ml/<runs_root>/<step>/<model>/<paradigm>/seed<seed>/
+runs_root: runs

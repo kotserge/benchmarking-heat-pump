@@ -1,0 +1,8 @@
+# PDEBench 2D shallow water (radial dam break) in the heat-pump task shape.
+# Uses the same converted artifact as `pdebench_swe`; obtain it with
+#   data-fetch step=pdebench_swe && data-convert step=pdebench_swe
+# Only `*_pdebench_swe_campaign` specializations apply, not `*_pdebench_swe` ones.
+name: pdebench_swe_campaign
+train_file: datasets/pdebench/pdebench_swe_train.h5
+test_labeled_file: datasets/pdebench/pdebench_swe_test_labeled.h5
+metric_set: pdebench

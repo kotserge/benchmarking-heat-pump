@@ -1,0 +1,9 @@
+doi: doi:10.18419/darus-2986
+dataverse_url: https://darus.uni-stuttgart.de
+version: '8.0'
+files:
+- name: 2D_rdb_NA_NA.h5
+  directory: 2D/shallow-water
+  file_id: 133021
+  size: 6626098972
+  md5: 75d838c47aa410694bdc912ea7f22282

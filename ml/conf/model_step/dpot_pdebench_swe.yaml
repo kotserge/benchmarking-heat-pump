@@ -1,0 +1,22 @@
+# @package model
+# DPOT at the PDEBench 128 x 128 grid, same sizing as the Darcy step (modes at the
+# patch-grid ceiling 9, embed_dim grown to hold the budget).
+embed_dim: 1120
+modes: 9
+
+# Published window: T_in = 10 frames (T_ar/T_bundle 1), also PDEBench's `initial_step`
+window:
+  t_in: 10
+  t_out: 1
+  stride: 1
+
+# This cell's PDEBench anchor recipe; overrides the canonical block's optimizer, batch, epochs
+training:
+  optimizer:
+    name: adam
+    betas: [0.9, 0.9]
+  batch_size: 8
+  epochs: 1000
+
+# DPOT ships `normalize: 0`; scale invariance comes from the relative-L2 loss
+normalization: none

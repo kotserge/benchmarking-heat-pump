@@ -1,0 +1,4 @@
+# @package paradigm
+# Shallow water has no background state, so a rollout starts from the trajectory's
+# own first t_in frames. `eval_snapshots` stays at the inherited `last4`.
+rollout_seed: data

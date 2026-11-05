@@ -1,0 +1,26 @@
+# @package model
+# FFNO on PDEBench 2D shallow water: the authors' own Markov recipe (fourierflow),
+# with their published one-step window.
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+training:
+  optimizer:
+    name: adamw
+    lr: 2.5e-3
+    weight_decay: 1.0e-4
+  scheduler:
+    name: warmup_cosine
+    # One half-rate warmup epoch: the epoch-granular equivalent of upstream's 500 steps
+    warmup_epochs: 1
+    warmup_start_lr: 1.25e-3
+    max_epochs: ${..epochs}
+  loss: l2rel
+  batch_size: 4 # 24 layers x width 312 at 128^2 OOMs a 40 GB card above this
+  epochs: 101
+  # Unclipped: overrides the canonical block's elementwise clip at 0.1
+  gradient_clip: null
+
+# Unlike fourierflow (inputs only, loss on decoded predictions), targets are z-scored too
+normalization: zscore

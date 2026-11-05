@@ -1,0 +1,19 @@
+# The small debug model for exercising the training loop (exempt from the budget).
+name: debug_cnn
+hidden: 32
+budget_check: false
+
+# AR window shape (read by the windowed DataModule)
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training policy (the official baseline's recipe)
+training:
+  optimizer:
+    name: adam
+    lr: 1.0e-3
+  loss: mse
+  batch_size: 64
+  epochs: 100

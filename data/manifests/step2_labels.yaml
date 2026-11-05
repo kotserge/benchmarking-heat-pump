@@ -1,0 +1,9 @@
+doi: doi:10.18419/DARUS-5807
+dataverse_url: https://darus.uni-stuttgart.de
+version: '4.0'
+files:
+- name: test_labels_hidden.zip
+  directory: ''
+  file_id: 631341
+  size: 307331480
+  md5: 8c8786cfa7fb8a4c8950dff1546f8b91

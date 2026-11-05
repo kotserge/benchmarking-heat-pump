@@ -1,0 +1,23 @@
+# Dataset artifacts (data/ <-> ml/ interface); a workspace symlink on the cluster
+datasets/
+
+# Python bytecode, environments and tool caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Hydra run outputs and training runs
+outputs/
+ml/runs/
+
+# Detached-run logs and pid files (scripts/launch.sh)
+logs/
+
+# Git worktrees created by tooling
+.claude/worktrees/
+
+# One-off scripts
+oneoff/

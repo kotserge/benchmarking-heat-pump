@@ -1,0 +1,5 @@
+# @package model
+# FFNO's horizon for this step: the published 100,000 optimizer steps at this step's
+# 720 trajectories x 100 window starts, batch 8 (both paradigms use it).
+training:
+  epochs: 11

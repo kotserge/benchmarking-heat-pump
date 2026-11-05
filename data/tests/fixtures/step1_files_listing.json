@@ -1,0 +1,144 @@
+[
+ {
+  "label": "1hp_example.png",
+  "restricted": false,
+  "version": 1,
+  "datasetVersionId": 8441,
+  "dataFile": {
+   "id": 517692,
+   "persistentId": "",
+   "filename": "1hp_example.png",
+   "contentType": "image/png",
+   "friendlyType": "PNG Image",
+   "filesize": 38935,
+   "storageIdentifier": "s3://fokus-dv-prod-1:19d96484282-84ff72c8416c",
+   "rootDataFileId": -1,
+   "md5": "7a34f8e8c3cb5b2d704d325721404b04",
+   "checksum": {
+    "type": "MD5",
+    "value": "7a34f8e8c3cb5b2d704d325721404b04"
+   },
+   "tabularData": false,
+   "creationDate": "2026-04-16",
+   "publicationDate": "2026-04-20",
+   "lastUpdateTime": "2026-06-08T06:27:26Z",
+   "fileAccessRequest": true
+  }
+ },
+ {
+  "label": "1hp_examples_with_colorbar.png",
+  "restricted": false,
+  "version": 1,
+  "datasetVersionId": 8441,
+  "dataFile": {
+   "id": 517691,
+   "persistentId": "",
+   "filename": "1hp_examples_with_colorbar.png",
+   "contentType": "image/png",
+   "friendlyType": "PNG Image",
+   "filesize": 72742,
+   "storageIdentifier": "s3://fokus-dv-prod-1:19d964842fb-c402d322dee4",
+   "rootDataFileId": -1,
+   "md5": "6242d00ea35d3b8f04837f9201af099f",
+   "checksum": {
+    "type": "MD5",
+    "value": "6242d00ea35d3b8f04837f9201af099f"
+   },
+   "tabularData": false,
+   "creationDate": "2026-04-16",
+   "publicationDate": "2026-04-20",
+   "lastUpdateTime": "2026-06-08T06:27:26Z",
+   "fileAccessRequest": true
+  }
+ },
+ {
+  "label": "general.zip",
+  "restricted": false,
+  "version": 1,
+  "datasetVersionId": 8441,
+  "dataFile": {
+   "id": 548414,
+   "persistentId": "",
+   "filename": "general.zip",
+   "contentType": "application/zip",
+   "friendlyType": "ZIP Archive",
+   "filesize": 172479,
+   "storageIdentifier": "s3-2://fokus-dv-prod-2:19e4f9bb418-04694813a9c9",
+   "rootDataFileId": -1,
+   "md5": "ed980d99361de108a02b7bf4fa6eefa2",
+   "checksum": {
+    "type": "MD5",
+    "value": "ed980d99361de108a02b7bf4fa6eefa2"
+   },
+   "tabularData": false,
+   "creationDate": "2026-05-22",
+   "publicationDate": "2026-05-26",
+   "lastUpdateTime": "2026-06-08T06:27:26Z",
+   "fileAccessRequest": true
+  }
+ },
+ {
+  "label": "test_inputs.zip",
+  "restricted": false,
+  "directoryLabel": "test_data",
+  "version": 1,
+  "datasetVersionId": 8441,
+  "dataFile": {
+   "id": 548356,
+   "persistentId": "",
+   "filename": "test_inputs.zip",
+   "contentType": "application/zip",
+   "friendlyType": "ZIP Archive",
+   "filesize": 1342152604,
+   "storageIdentifier": "s3-2://fokus-dv-prod-2:19e4b318b5a-096df9199a9e",
+   "rootDataFileId": -1,
+   "md5": "b9047c2a6212aead5cb4b7508df8e1e5",
+   "checksum": {
+    "type": "MD5",
+    "value": "b9047c2a6212aead5cb4b7508df8e1e5"
+   },
+   "tabularData": false,
+   "creationDate": "2026-05-21",
+   "publicationDate": "2026-05-26",
+   "directoryLabel": "test_data",
+   "lastUpdateTime": "2026-06-08T06:27:26Z",
+   "fileAccessRequest": true
+  }
+ },
+ {
+  "description": " ",
+  "label": "training_inputs_and_labels.zip",
+  "restricted": false,
+  "directoryLabel": "training_data",
+  "version": 1,
+  "datasetVersionId": 8441,
+  "categories": [
+   "Data"
+  ],
+  "dataFile": {
+   "id": 550983,
+   "persistentId": "",
+   "filename": "training_inputs_and_labels.zip",
+   "contentType": "application/zip",
+   "friendlyType": "ZIP Archive",
+   "filesize": 40363493365,
+   "description": " ",
+   "categories": [
+    "Data"
+   ],
+   "storageIdentifier": "s3-2://fokus-dv-prod-2:19e8dc8682c-88491fd683d7",
+   "rootDataFileId": -1,
+   "md5": "92964566e031fd286348826cdc52b5f3",
+   "checksum": {
+    "type": "MD5",
+    "value": "92964566e031fd286348826cdc52b5f3"
+   },
+   "tabularData": false,
+   "creationDate": "2026-06-03",
+   "publicationDate": "2026-06-08",
+   "directoryLabel": "training_data",
+   "lastUpdateTime": "2026-06-08T06:27:26Z",
+   "fileAccessRequest": true
+  }
+ }
+]

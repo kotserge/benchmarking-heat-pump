@@ -1,0 +1,5 @@
+# Step 2: two interacting plumes (1280 x 1280), pinned at released version 3.
+name: step2
+doi: doi:10.18419/DARUS-5807
+version: "3"
+family: heat-pumps

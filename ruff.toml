@@ -1,0 +1,33 @@
+# Shared ruff configuration; data/ and ml/ extend it, analysis/ picks it up directly.
+line-length = 100
+
+[lint]
+select = [
+    "E",       # pycodestyle errors
+    "W",       # pycodestyle warnings
+    "F",       # pyflakes
+    "I",       # import ordering
+    "B",       # bugbear
+    "A",       # shadowed builtins
+    "UP",      # pyupgrade
+    "SIM",     # simplifications
+    "RET",     # return statements
+    "PTH",     # pathlib over os.path
+    "N",       # naming
+    "FBT",     # boolean positional arguments
+    "PLR2004", # magic values in comparisons
+    "D",       # docstrings
+    "T20",     # print statements
+]
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.per-file-ignores]
+# Vendored upstream code keeps its upstream style; only the base rules apply.
+"**/vendor/**" = ["W", "I", "B", "A", "UP", "SIM", "RET", "PTH", "N", "FBT", "PLR2004", "D", "T20", "E402", "E501", "E711", "E741"]
+"**/_vendor/**" = ["W", "I", "B", "A", "UP", "SIM", "RET", "PTH", "N", "FBT", "PLR2004", "D", "T20", "E402", "E501", "E711", "E741"]
+# Test functions are named for what they assert; literals in asserts are the expectations.
+"**/tests/**" = ["D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107", "PLR2004"]
+# Analysis scripts are CLI entry points that report to stdout.
+"analysis/scripts/**" = ["T20"]

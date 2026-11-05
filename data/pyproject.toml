@@ -1,0 +1,45 @@
+[project]
+name = "dataprep"
+version = "0.1.0"
+description = "DaRUS download and conversion of the heat-pump benchmark data into sciml-data-schema HDF5."
+requires-python = ">=3.12"
+dependencies = [
+    "sciml-data-schema",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "hydra-core>=1.3",
+    "httpx>=0.27",
+    "h5py>=3.10",
+]
+
+[project.scripts]
+data-manifest = "dataprep.cli.manifest:main"
+data-fetch = "dataprep.cli.fetch:main"
+data-labels = "dataprep.cli.labels:main"
+data-convert = "dataprep.cli.convert:main"
+
+[tool.uv.sources]
+# sciml-data-schema is the shared format/schema package; edit it live in this env.
+sciml-data-schema = { path = "../../sciml-data-schema", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend = "../ruff.toml"
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false

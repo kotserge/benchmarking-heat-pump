@@ -1,0 +1,25 @@
+# @package model
+# ConvNeXt U-Net on PDEBench 2D shallow water: The Well's protocol (arXiv 2412.00568
+# App. E.1 + the_well/benchmark/configs).
+window:
+  t_in: 4 # The Well's n_steps_input
+  t_out: 1
+  stride: 1
+training:
+  optimizer:
+    name: adamw
+    lr: 5.0e-4 # their selection for the 2D fluid datasets
+    weight_decay: 1.0e-2 # the paper's value; the repo config says 1e-4
+  scheduler:
+    name: warmup_cosine
+    # The Well's values: warm up from, and floor the cosine at, a tenth of the rate
+    warmup_epochs: 5
+    warmup_start_lr: 5.0e-5
+    eta_min: 5.0e-5
+    max_epochs: ${..epochs}
+  loss: mse
+  batch_size: 8
+  epochs: 200
+
+# The Well z-scores inputs and targets from per-field stats (`ZScoreNormalization`)
+normalization: zscore

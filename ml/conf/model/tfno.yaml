@@ -1,0 +1,44 @@
+# TFNO (Kossaifi et al. 2023, arXiv:2310.00120), the vendored tensorized FNO
+# (ml.models.tfno, neuraloperator @ 2.0.0). The size class is (hidden_channels, n_modes).
+name: tfno
+
+# Architecture _______
+
+# Canonical class defaults
+hidden_channels: 176
+n_modes: [84, 84]
+n_layers: 4
+factorization: tucker
+rank: 0.1
+# Throughput knob: `factorized` | `reconstructed` (dense einsum, same maths, more memory)
+implementation: factorized
+domain_padding: null
+
+# AR window _______
+
+# Read by the windowed DataModule: one frame keeps the rollout's first step in distribution
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's §4.2 implementation details, with the relative-H1 loss
+training:
+  optimizer:
+    name: adam
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+  scheduler:
+    name: step # "decreasing the learning rate every 100 epochs by a factor of 1/2"
+    step_size: 100
+    gamma: 0.5
+  loss: h1
+  batch_size: 16 # published global batch; realize it via devices x accumulation
+  epochs: 500
+
+# Input scaling _______
+
+# Applies on every step (metrics are physical either way); upstream trains on raw fields
+normalization: none

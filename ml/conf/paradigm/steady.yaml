@@ -1,0 +1,7 @@
+# One-shot field-to-field: static inputs -> the evaluated final annual cycle.
+name: steady
+target_snapshots: 4
+# Which of the predicted snapshots are scored (`last4` | `all`); see paradigm/ar
+eval_snapshots: last4
+# Input channels: `statics` = coefficient fields | `initial_state` = the trajectory's t = 0 frame
+input_source: statics

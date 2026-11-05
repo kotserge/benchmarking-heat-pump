@@ -1,0 +1,8 @@
+# PDEBench 2D shallow water (radial dam break): the autoregressive validation problem.
+# The DOI hosts all PDEBench problems; `manifest` restricts the pin to this directory.
+name: pdebench_swe
+doi: doi:10.18419/darus-2986
+version: "8.0"
+family: pdebench
+manifest:
+  directory: 2D/shallow-water

@@ -1,0 +1,18 @@
+# @package model
+# TFNO on PDEBench 2D Darcy: PDEBench's FNO baseline recipe
+# (pdebench/models/fno/train.py + config_darcy.yaml).
+training:
+  optimizer:
+    name: adam
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+  scheduler:
+    name: step
+    step_size: 100
+    gamma: 0.5
+  loss: mse
+  batch_size: 16 # memory-bound at 44M on 128^2 (published: 50)
+  epochs: 500
+
+# No loader-side scaling: PDEBench's FNO baseline trains on raw fields
+normalization: none

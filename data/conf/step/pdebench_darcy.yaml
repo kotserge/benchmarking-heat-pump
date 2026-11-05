@@ -1,0 +1,9 @@
+# PDEBench 2D Darcy flow, beta=1.0 variant only: the steady-shaped validation problem.
+# The DOI hosts all PDEBench problems; `manifest` restricts the pin to this one file.
+name: pdebench_darcy
+doi: doi:10.18419/darus-2986
+version: "8.0"
+family: pdebench
+manifest:
+  directory: 2D/DarcyFlow
+  files: [2D_DarcyFlow_beta1.0_Train.hdf5]

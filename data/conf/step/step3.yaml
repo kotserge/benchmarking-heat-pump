@@ -1,0 +1,6 @@
+# Step 3: scaled-up domain (2560 x 2560, plus the 3b scalability testpoint),
+# pinned at released version 2.
+name: step3
+doi: doi:10.18419/DARUS-5808
+version: "2"
+family: heat-pumps

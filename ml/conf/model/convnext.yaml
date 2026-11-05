@@ -1,0 +1,41 @@
+# ConvNeXt UNet (Liu et al. 2022, arXiv:2201.03545; The Well's UNetConvNext),
+# vendored in ml.models.convnext. The size dial is init_features.
+name: convnext
+
+# Architecture _______
+
+# Canonical structure per The Well
+init_features: 64
+stages: 4
+blocks_per_stage: 2
+blocks_at_neck: 1
+
+# AR window _______
+
+# Read by the windowed DataModule: Markovian one-step map
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The Well's protocol, App. E.1
+training:
+  optimizer:
+    name: adamw
+    lr: 5.0e-4 # their Table 6 selection for the 2D incompressible fluids
+    weight_decay: 1.0e-2 # "the PyTorch default WD of .01"; their repo config says 1e-4
+  scheduler:
+    name: warmup_cosine
+    warmup_epochs: 5
+    max_epochs: ${..epochs} # the scheduler horizon always tracks the run length
+  loss: mse
+  # Batch and epochs are not published as fixed values (E.1 sizes them to hardware)
+  batch_size: 16
+  epochs: 200
+
+# Input scaling _______
+
+# Applies on every step (metrics are physical either way); The Well z-scores inputs and targets
+normalization: zscore

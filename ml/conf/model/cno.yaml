@@ -1,0 +1,41 @@
+# CNO (Raonic et al. 2023, arXiv:2302.01178; camlab-ethz vanilla CNO2d), vendored in
+# ml.models.cno. The size dial is channel_multiplier; grid axes must divide 2^N_layers.
+name: cno
+
+# Architecture _______
+
+# Canonical structure per the model defaults
+channel_multiplier: 76
+N_layers: 4
+N_res: 4
+N_res_neck: 4
+use_bn: true
+
+# AR window _______
+
+# Read by the windowed DataModule: one-step map
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's App. C.2 + Table 12; its search chose the same values for steady and AR benchmarks
+training:
+  optimizer:
+    name: adam
+    lr: 1.0e-3
+    weight_decay: 1.0e-6 # modal Table-12 selection; 1e-10 only for NS and Euler
+  scheduler:
+    name: step # "reduce the learning rate ... by a factor gamma every epoch"
+    step_size: 1
+    gamma: 0.98
+  loss: l1
+  batch_size: 32 # "FNO and CNO in batches of 32"
+  epochs: 1000 # full horizon; the paper's early stopping is not applied
+
+# Input scaling _______
+
+# Applies on every step (metrics are physical either way); band-limited activations assume [0,1]
+normalization: minmax

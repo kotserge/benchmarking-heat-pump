@@ -1,0 +1,51 @@
+# DPOT (Hao et al. 2024, arXiv:2403.03542; thu-ml, trained from scratch), vendored in
+# ml.models.dpot. The size pair is (embed_dim, depth), sized at the Step-1 grid; the
+# position embedding grows with the patch grid, so conf/model_step/dpot_* resize it.
+name: dpot
+
+# Architecture _______
+
+# Canonical structure per the published scratch config
+embed_dim: 1024
+depth: 12
+patch_size: 8
+modes: 32
+n_blocks: 8
+mlp_ratio: 1.0
+time_agg: exp_mlp
+
+# Training-time norm-relative noise on the AR state window (published value)
+noise_scale: 5.0e-4
+
+# AR window _______
+
+# Read by the windowed DataModule: the published one-step AR (T_ar 1, T_bundle 1)
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's §4 + App. A.1
+training:
+  optimizer:
+    name: adamw
+    lr: 1.0e-3
+    weight_decay: 1.0e-6
+    betas: [0.9, 0.9]
+  scheduler:
+    name: onecycle
+    max_lr: 1.0e-3
+    total_steps: ${..epochs} # the scheduler horizon always tracks the run length
+    pct_start: 0.2
+    div_factor: 1.0e4
+    final_div_factor: 1.0e4
+  loss: l2rel
+  batch_size: 160 # "a total batch size of 160" across eight A800s
+  epochs: 500 # the from-scratch (DPOT-Vanilla) horizon
+
+# Input scaling _______
+
+# Applies on every step (metrics are physical either way); published configs ship `normalize: 0`
+normalization: none

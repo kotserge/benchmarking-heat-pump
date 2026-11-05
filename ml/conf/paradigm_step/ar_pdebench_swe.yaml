@@ -1,0 +1,5 @@
+# @package paradigm
+# Shallow water, reference protocol: rollouts start from the trajectory's own first
+# frames and every predicted snapshot is scored.
+rollout_seed: data
+eval_snapshots: all

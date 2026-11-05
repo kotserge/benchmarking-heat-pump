@@ -1,0 +1,47 @@
+# FFNO (Tran et al. 2023, arXiv:2111.13802; fourierflow's FNOFactorized2DBlock),
+# vendored in ml.models.ffno. The size pair is (width, modes); the published flags
+# (shared weights, factor 4, weight norm, gain 0.1) are fixed in the builder.
+name: ffno
+
+# Architecture _______
+
+# Canonical depth per the flagship torus_li markov config
+width: 312
+modes: 64
+n_layers: 24
+
+# Training-time Gaussian noise on the conditioning signal (AR: state window, steady: statics)
+noise_std: 0.01
+
+# AR window _______
+
+# Read by the windowed DataModule: the flagship Markov one-step model
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's "Training details"
+training:
+  optimizer:
+    name: adamw # their decoupled weight decay
+    lr: 2.5e-3
+    weight_decay: 1.0e-4
+  scheduler:
+    name: warmup_cosine
+    warmup_epochs: 5 # their 500-step warmup on the epoch axis
+    max_epochs: ${..epochs} # the scheduler horizon always tracks the run length
+  loss: l2rel
+  batch_size: 8 # the paper states no batch size
+  # Their "100,000 steps" on Step 1 at batch 8; recompute when batch_size changes
+  epochs: 28
+  gradient_clip:
+    value: 0.1 # "clip the gradient value at 0.1"
+    algorithm: value
+
+# Input scaling _______
+
+# Applies on every step (metrics are physical either way); targets are z-scored too, unlike upstream
+normalization: zscore

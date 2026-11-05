@@ -1,0 +1,7 @@
+# Step 2: two interacting plumes (1280 x 1280). Paths are repo-root relative.
+name: step2
+train_file: datasets/heat-pumps/step2_train.h5
+test_file: datasets/heat-pumps/step2_test.h5
+# null: use step2_test_labeled.h5 beside the test file if present; a set path must exist
+test_labeled_file: null
+metric_set: heat_pumps  # the official benchmark set (ml.metrics.METRIC_SETS)

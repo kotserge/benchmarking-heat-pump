@@ -1,0 +1,22 @@
+# @package model
+# CNO on PDEBench 2D shallow water: the authors' time-dependent configuration
+# (CNO2d_temporal/TrainCNO_time_L.py); CNO publishes no PDEBench recipe.
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+training:
+  optimizer:
+    name: adamw
+    lr: 7.5e-4
+    weight_decay: 1.0e-6
+  scheduler:
+    name: step
+    step_size: 1
+    gamma: 0.9
+  loss: l1rel
+  batch_size: 8 # memory-bound at 44M (published: 32)
+  epochs: 100
+
+# Inputs and labels to [0,1] from train-set constants; band-limited activations assume it
+normalization: minmax

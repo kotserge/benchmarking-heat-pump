@@ -1,0 +1,4 @@
+# @package model
+# DPOT at the Step-2 grid (1280 x 1280, patch grid 160 x 160): the position embedding
+# grows with resolution, so embed_dim shrinks to hold the budget at depth 12.
+embed_dim: 800

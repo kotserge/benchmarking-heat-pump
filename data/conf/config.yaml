@@ -1,0 +1,26 @@
+# Shared entry-point config: pick a step (`step=step2`) and the Dataverse instance.
+defaults:
+  - step: step1
+  - _self_
+
+dataverse_url: https://darus.uni-stuttgart.de
+
+# data-fetch: restrict to named files, ranged-read only n training datapoints, keep archives
+fetch:
+  files: null
+  subset: null
+  keep_archives: false
+
+# data-labels: hand-downloaded test_labels_hidden.zip, verified against manifests/<step>_labels.yaml
+labels:
+  archive: null
+
+# data-convert: splits to emit, datapoint cap, snapshots (all | last4), HDF5 compression
+convert:
+  splits: [train, test]
+  limit: null
+  snapshots: all
+  # HDF5 storage filters; compression: null disables all of them
+  compression: gzip
+  compression_level: 1
+  shuffle: true

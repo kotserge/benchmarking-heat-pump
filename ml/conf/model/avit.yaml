@@ -1,0 +1,47 @@
+# AViT (McCabe et al. 2023, arXiv:2310.02994; Multiple Physics Pretraining, trained
+# from scratch), vendored in ml.models.avit. AR-only; the size dial is embed_dim
+# (+ num_heads near head-dim 64).
+name: avit
+
+# Architecture _______
+
+# Published structure: 12 processor blocks across Ti/S/B, rel bias, hMLP x16 patching
+embed_dim: 480
+num_heads: 8
+processor_blocks: 12
+bias_type: rel
+drop_path: 0.1 # the paper's value (App. C.2); upstream's build path uses 0.2
+
+# AR window _______
+
+# Read by the windowed DataModule: one-step map
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's §4.3 + App. C.2: D-Adaptation Adan, NMSE loss, clipping on every update
+training:
+  optimizer:
+    name: dadapt_adan
+    lr: 1.0 # the D-Adaptation multiplier
+    growth_rate: 1.05
+    weight_decay: 1.0e-3
+    no_decay_norm_bias: true
+  scheduler:
+    name: warmup_cosine
+    warmup_epochs: 5 # the paper states no warmup; upstream's 1000 steps on the epoch axis
+    max_epochs: ${..epochs} # the scheduler horizon always tracks the run length
+  loss: nmse # §4.3: squared error over the target's squared norm plus epsilon
+  batch_size: 40 # their micro-batch 8 x 5 accumulation steps
+  epochs: 500 # 200K steps at their "every 400 model updates" per epoch
+  gradient_clip:
+    value: 1.0 # App. C.2 "Gradient clipping: 1.0", applied on every update
+    algorithm: norm
+
+# Input scaling _______
+
+# AViT's internal reversible instance norm cancels any external affine scaling
+normalization: none

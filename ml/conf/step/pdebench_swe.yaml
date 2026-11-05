@@ -1,0 +1,6 @@
+# PDEBench 2D shallow water (radial dam break), the autoregressive validation
+# problem. Paths are repo-root relative; the test split is labeled (public data).
+name: pdebench_swe
+train_file: datasets/pdebench/pdebench_swe_train.h5
+test_labeled_file: datasets/pdebench/pdebench_swe_test_labeled.h5
+metric_set: pdebench

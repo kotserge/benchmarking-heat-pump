@@ -1,0 +1,124 @@
+[project]
+name = "ml"
+version = "0.1.0"
+description = "Training and evaluation stack of the heat-pump SciML benchmark."
+requires-python = ">=3.12"
+dependencies = [
+    "sciml-data-schema", # brings h5py + numpy for the HDF5 layer
+    "hydra-core>=1.3",
+    "tensorboard>=2.16",
+    # Factorized-tensor stack of the vendored TFNO.
+    "tensorly>=0.9",
+    "tensorly-torch>=0.5",
+    "opt-einsum>=3.3",
+    # Channel permutes of the vendored ConvNeXt UNet.
+    "einops>=0.8",
+    # Swinv2 machinery of the vendored scOT; v5 removes the get_head_mask it calls.
+    "transformers>=4.35,<5",
+    # D-Adaptation Adan, the AViT optimizer.
+    "dadaptation>=3.1",
+    # torch + lightning come from exactly one of the cpu / cu128 extras below.
+]
+
+[project.optional-dependencies]
+# Pick exactly one: cpu, or cu128 for GPU nodes (bundled CUDA 12.8 runs on any 12.x driver).
+cpu = ["torch>=2.7.0", "lightning>=2.5"]
+cu128 = ["torch>=2.7.0", "lightning>=2.5"]
+# Opt-in W&B logging (`logger=wandb|tb_wandb`); TensorBoard is the default.
+wandb = ["wandb>=0.19"]
+
+[tool.uv]
+# cpu and cu128 pull torch from different indexes and cannot be installed together.
+conflicts = [[{ extra = "cpu" }, { extra = "cu128" }]]
+
+[tool.uv.sources]
+# sciml-data-schema is the shared format/schema package; edit it live in this env.
+sciml-data-schema = { path = "../../sciml-data-schema", editable = true }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[project.scripts]
+ml-train = "ml.training.train:main"
+ml-eval = "ml.evaluation.cli:main"
+# Trivial-predictor baseline metrics for a step.
+ml-baselines = "ml.evaluation.baselines_cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend = "../ruff.toml"
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+
+# Vendored upstream code: the listed rules are off under each vendor/ tree only.
+[[tool.basedpyright.executionEnvironments]]
+root = "src/ml/models/scot/vendor"
+reportArgumentType = "none"
+reportAssignmentType = "none"
+reportAttributeAccessIssue = "none"
+reportCallIssue = "none"
+reportGeneralTypeIssues = "none"
+reportIncompatibleMethodOverride = "none"
+reportIncompatibleVariableOverride = "none"
+reportIndexIssue = "none"
+reportOperatorIssue = "none"
+reportOptionalMemberAccess = "none"
+reportOptionalSubscript = "none"
+reportPossiblyUnboundVariable = "none"
+reportPrivateImportUsage = "none"
+reportReturnType = "none"
+
+[[tool.basedpyright.executionEnvironments]]
+root = "src/ml/models/ffno/vendor"
+reportPossiblyUnboundVariable = "none"
+
+[[tool.basedpyright.executionEnvironments]]
+root = "src/ml/models/dpot/vendor"
+reportAttributeAccessIssue = "none"
+reportPossiblyUnboundVariable = "none"
+
+[[tool.basedpyright.executionEnvironments]]
+root = "src/ml/models/avit/vendor"
+reportArgumentType = "none"
+reportCallIssue = "none"
+reportOptionalSubscript = "none"
+reportPossiblyUnboundVariable = "none"
+
+[[tool.basedpyright.executionEnvironments]]
+root = "src/ml/models/tfno/vendor"
+reportArgumentType = "none"
+reportAssignmentType = "none"
+reportAttributeAccessIssue = "none"
+reportCallIssue = "none"
+reportGeneralTypeIssues = "none"
+reportIncompatibleMethodOverride = "none"
+reportOperatorIssue = "none"
+reportOptionalSubscript = "none"
+reportPossiblyUnboundVariable = "none"

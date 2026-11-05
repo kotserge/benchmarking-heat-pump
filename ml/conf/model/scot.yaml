@@ -1,0 +1,44 @@
+# scOT (Herde et al. 2024, arXiv:2405.19101; the Poseidon backbone, trained from
+# scratch), vendored in ml.models.scot.
+name: scot
+
+# Architecture _______
+
+# The canonical from-scratch configuration (App. C.2): embed 48, 8 SwinV2 blocks per level
+embed_dim: 48
+depths: [8, 8, 8, 8]
+num_heads: [3, 6, 12, 24]
+window_size: 16
+skip_connections: [2, 2, 2, 0]
+
+# AR window _______
+
+# Read by the windowed DataModule: one-step map
+window:
+  t_in: 1
+  t_out: 1
+  stride: 1
+
+# Training _______
+
+# The paper's from-scratch protocol, App. C.1
+training:
+  optimizer:
+    name: adamw
+    lr: 5.0e-4
+    weight_decay: 1.0e-6
+  scheduler:
+    name: warmup_cosine
+    warmup_epochs: 20
+    max_epochs: ${..epochs} # the scheduler horizon always tracks the run length
+  loss: l1rel # eq. 70, but per-sample ratios rather than their per-channel batch ratio
+  batch_size: 40 # published global batch; realize it via devices x accumulation
+  epochs: 400 # full horizon; the paper's early stopping is not applied
+  gradient_clip:
+    value: 5.0
+    algorithm: norm
+
+# Input scaling _______
+
+# Not minmax: a constant field maps to 0, where SwinV2's cosine attention has no gradient
+normalization: zscore

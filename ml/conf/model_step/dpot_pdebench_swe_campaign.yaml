@@ -1,0 +1,5 @@
+# @package model
+# DPOT at the PDEBench 128 x 128 grid, sizing only: modes are capped at the patch-grid
+# ceiling min(gh, gw // 2 + 1) = 9, so embed_dim grows to hold the budget at depth 12.
+embed_dim: 1120
+modes: 9

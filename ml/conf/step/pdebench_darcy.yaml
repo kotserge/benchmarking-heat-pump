@@ -1,0 +1,7 @@
+# PDEBench 2D Darcy flow (beta=1.0), the steady-shaped validation problem. Paths
+# are repo-root relative; the test split is labeled (public data), so there is no
+# inputs-only file.
+name: pdebench_darcy
+train_file: datasets/pdebench/pdebench_darcy_train.h5
+test_labeled_file: datasets/pdebench/pdebench_darcy_test_labeled.h5
+metric_set: pdebench

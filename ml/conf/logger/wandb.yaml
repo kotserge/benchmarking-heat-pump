@@ -1,0 +1,10 @@
+# Weights & Biases only.
+# Needs the wandb extra (`uv sync --extra cpu --extra wandb`) and a W&B login;
+# the run is named by the run identity <step>/<model>/<paradigm>/seed<k>.
+tensorboard: false
+wandb:
+  project: heat-pumps-benchmark
+  entity: null # your W&B team, if any
+  group: null # optional dashboard grouping (e.g. a campaign label)
+  tags: []
+  offline: false

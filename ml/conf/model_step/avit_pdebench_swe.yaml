@@ -1,0 +1,31 @@
+# @package model
+# AViT on PDEBench 2D shallow water: MPP's published recipe (arXiv 2310.02994
+# App. B.2 + PolymathicAI/multiple_physics_pretraining), which trains on this dataset.
+drop_path: 0.2 # upstream's effective value (its build path ignores the config's 0.1)
+
+window:
+  t_in: 16 # their T_S
+  t_out: 1
+  stride: 1
+training:
+  optimizer:
+    name: dadapt_adan
+    lr: 1.0 # D-Adaptation learns the step size; 1.0 is the multiplier
+    growth_rate: 1.05
+    weight_decay: 1.0e-3
+    no_decay_norm_bias: true
+  scheduler:
+    name: warmup_cosine
+    # MPP has no warmup: one warmup epoch starting at the base rate is a constant start
+    warmup_epochs: 1
+    warmup_start_lr: 1.0
+    max_epochs: ${..epochs}
+  loss: nmse # the reported NRMSE is its square root
+  batch_size: 8
+  epochs: 500
+  gradient_clip:
+    value: 1.0
+    algorithm: norm
+
+# AViT's internal reversible instance norm cancels external scaling; MPP's loader applies none
+normalization: none

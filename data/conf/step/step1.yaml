@@ -1,0 +1,5 @@
+# Step 1: single heat plume (320 x 1280), pinned at released version 3.
+name: step1
+doi: doi:10.18419/DARUS-5806
+version: "3"
+family: heat-pumps

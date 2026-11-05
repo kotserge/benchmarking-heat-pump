@@ -1,0 +1,16 @@
+# @package model
+# DPOT at the PDEBench 128 x 128 grid (patch grid 16 x 16): modes are capped at the
+# patch-grid ceiling min(gh, gw // 2 + 1) = 9, so embed_dim grows to hold the budget.
+embed_dim: 1120
+modes: 9
+
+# This cell's PDEBench anchor recipe; overrides the canonical block's optimizer, batch, epochs
+training:
+  optimizer:
+    name: adam
+    betas: [0.9, 0.9]
+  batch_size: 8
+  epochs: 1000
+
+# DPOT ships `normalize: 0`; scale invariance comes from the relative-L2 loss
+normalization: none

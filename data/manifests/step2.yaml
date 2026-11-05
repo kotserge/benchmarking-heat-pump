@@ -1,0 +1,24 @@
+doi: doi:10.18419/DARUS-5807
+dataverse_url: https://darus.uni-stuttgart.de
+version: '3'
+files:
+- name: 2hp_example.png
+  directory: ''
+  file_id: 517701
+  size: 55671
+  md5: f66727225c30b8a646b207e6e752c74c
+- name: general.zip
+  directory: ''
+  file_id: 550530
+  size: 5591969
+  md5: fc2fcac98502b61181fd4b4bfa71df6b
+- name: test_inputs.zip
+  directory: test_data
+  file_id: 550535
+  size: 2385237224
+  md5: b716d5ac6d8fa416f0c28226a4d549d6
+- name: training_inputs_and_labels.zip
+  directory: training_data
+  file_id: 550565
+  size: 39930738917
+  md5: f4bc9a06c1fb1b86a54d48d820bf4977
