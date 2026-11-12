@@ -1,4 +1,4 @@
-"""The persistence and constant baselines: predictions, scored window, results files.
+"""The persistence, constant and background baselines: predictions, window, results files.
 
 Expected values are computed by hand from the published nRMSE formula, not through
 the metrics module.
@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import sciml_data_schema as sds
 import yaml
 from conftest import IVP_STATE, N_STEPS, N_TRAJ, make_run_config
 from omegaconf import DictConfig
@@ -189,6 +190,77 @@ def test_a_labeled_test_split_gets_its_own_block(make_ivp_file, tmp_path: Path) 
 
     results = _written(runs_root, "constant")
     assert set(results["test"]) == set(metrics.RESULT_KEYS_PDEBENCH)
+
+
+def test_background_predicts_the_uniform_10_degc_state(make_step_file, tmp_path: Path) -> None:
+    path, arrays = make_step_file(with_state=True)
+    runs_root = tmp_path / "runs"
+    compute_baselines(make_run_config(path, runs_root))
+
+    # The bar: 10 degC everywhere, scored in degC on each val trajectory's last four frames
+    _, val_idx = trajectory_split(N_TRAJ, seed=SPLIT_SEED, val_fraction=VAL_FRACTION)
+    state = arrays["temperature"]
+    expected_mae = float(np.mean([np.abs(state[t, -4:] - 10.0).mean() for t in val_idx]))
+
+    results = _written(runs_root, "background")
+    assert results["_provenance"]["model"] == "baseline_background"
+    assert results["val"][metrics.KEY_MAE_C] == pytest.approx(expected_mae, rel=1e-5)
+    # A uniform-background prediction draws an empty plume mask
+    assert results["val"][metrics.KEY_SHAPE_MISMATCH] == pytest.approx(1.0)
+
+
+def test_background_is_written_for_the_heat_pump_metric_set_only(
+    make_ivp_file, tmp_path: Path
+) -> None:
+    path, _ = make_ivp_file(n_steps=N_STEPS)
+    runs_root = tmp_path / "runs"
+    compute_baselines(_ivp_config(path, runs_root))
+
+    assert not (runs_root / "synthetic" / "baseline_background").exists()
+
+
+def _write_last4_copy(arrays: dict[str, np.ndarray], path: Path) -> np.ndarray:
+    """Write the scored last four frames of an IVP file, as `snapshots=last4` converts."""
+    state = arrays[IVP_STATE][:, -4:]
+    dataset = sds.Dataset(
+        dataset_name="synthetic_ivp_last4",
+        representation="grid",
+        n_spatial_dims=2,
+        n_trajectories=state.shape[0],
+        spatial_dims=["x", "y"],
+        dimensions=[
+            sds.Dimension("x", 2.0 * np.arange(state.shape[-2])),
+            sds.Dimension("y", 2.0 * np.arange(state.shape[-1])),
+            sds.Dimension("time", np.linspace(0.0, 1.0, N_STEPS)[-4:]),
+        ],
+        fields=[sds.Field(name=IVP_STATE, data=state, role="state", unit="m")],
+    )
+    sds.write_dataset(dataset, path)
+    return state
+
+
+def test_a_last4_labeled_file_is_scored_on_its_own_snapshot_axis(
+    make_ivp_file, tmp_path: Path
+) -> None:
+    path, arrays = make_ivp_file(n_steps=N_STEPS)
+    state = _write_last4_copy(arrays, tmp_path / "last4.h5")
+    runs_root = tmp_path / "runs"
+
+    cfg = _ivp_config(path, runs_root)
+    cfg.step.test_labeled_file = str(tmp_path / "last4.h5")
+    compute_baselines(cfg)
+
+    # Constant: the training-split mean against all four stored frames
+    train_idx, _ = trajectory_split(N_TRAJ, seed=SPLIT_SEED, val_fraction=VAL_FRACTION)
+    constant = float(arrays[IVP_STATE][train_idx][:, -4:].mean())
+    expected = float(
+        np.mean([_hand_nrmse(np.full(state.shape[1:], constant), state[t]) for t in range(N_TRAJ)])
+    )
+    results = _written(runs_root, "constant")
+    assert results["test"][metrics.KEY_NRMSE] == pytest.approx(expected, rel=1e-5)
+
+    # Persistence has no t = 0 frame to hold on this file
+    assert "test" not in _written(runs_root, "persistence")
 
 
 def test_a_configured_but_missing_labeled_file_raises(make_ivp_file, tmp_path: Path) -> None:

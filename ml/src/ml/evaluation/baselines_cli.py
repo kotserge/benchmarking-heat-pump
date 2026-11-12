@@ -1,7 +1,7 @@
 """``ml-baselines`` — score the trivial baseline predictions for one (step, paradigm).
 
 Writes
-``runs/<step>/baseline_{persistence,constant}/<paradigm>/seed0/eval/<step>_metrics.yaml``,
+``runs/<step>/baseline_{persistence,constant,background}/<paradigm>/seed0/eval/<step>_metrics.yaml``,
 which the collect script picks up as ordinary rows. Hydra multirun covers a grid in
 one call, e.g.
 ``ml-baselines -m step=pdebench_swe_campaign paradigm=steady,ar``.
@@ -21,5 +21,5 @@ CONFIG_PATH = str(Path(__file__).resolve().parents[3] / "conf")
 
 @hydra.main(config_path=CONFIG_PATH, config_name="baselines", version_base=None)
 def main(cfg: DictConfig) -> None:
-    """Write both baselines' results files for the composed ``baselines`` config."""
+    """Write each baseline's results file for the composed ``baselines`` config."""
     compute_baselines(cfg)
