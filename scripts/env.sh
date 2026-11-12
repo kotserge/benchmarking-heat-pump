@@ -71,18 +71,6 @@ bootstrap_uv() {
   echo "uv: $(command -v uv) ($(uv --version))"
 }
 
-# Return 1 with a message unless the editable sibling ../sciml-data-schema exists; without it
-# `uv sync` fails with an unrelated resolver error.
-require_schema_sibling() {
-  local schema
-  schema="$(dirname "$REPOSITORY_ROOT")/sciml-data-schema"
-  if [[ ! -d "$schema" ]]; then
-    echo "ERROR: sibling package missing: $schema (clone it next to this repository)." >&2
-    return 1
-  fi
-  echo "schema sibling: $schema"
-}
-
 # Return 1 with a message unless project directory $1 has a .venv, so `uv run` never builds one.
 require_project_env() {
   if [[ ! -d "$1/.venv" ]]; then

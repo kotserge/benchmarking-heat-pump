@@ -32,8 +32,8 @@ wandb = ["wandb>=0.19"]
 conflicts = [[{ extra = "cpu" }, { extra = "cu128" }]]
 
 [tool.uv.sources]
-# sciml-data-schema is the shared format/schema package; edit it live in this env.
-sciml-data-schema = { path = "../../sciml-data-schema", editable = true }
+# sciml-data-schema is the shared format/schema package, pinned to a release tag.
+sciml-data-schema = { git = "https://github.com/kotserge/sciml-data-schema.git", tag = "v0.3.0" }
 torch = [
     { index = "pytorch-cpu", extra = "cpu" },
     { index = "pytorch-cu128", extra = "cu128" },

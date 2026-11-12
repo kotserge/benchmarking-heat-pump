@@ -19,8 +19,8 @@ data-labels = "dataprep.cli.labels:main"
 data-convert = "dataprep.cli.convert:main"
 
 [tool.uv.sources]
-# sciml-data-schema is the shared format/schema package; edit it live in this env.
-sciml-data-schema = { path = "../../sciml-data-schema", editable = true }
+# sciml-data-schema is the shared format/schema package, pinned to a release tag.
+sciml-data-schema = { git = "https://github.com/kotserge/sciml-data-schema.git", tag = "v0.3.0" }
 
 [build-system]
 requires = ["hatchling"]

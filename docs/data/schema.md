@@ -1,7 +1,7 @@
 # Data schema
 
-Converted files are HDF5 in the `sciml-data-schema` format (the sibling `../sciml-data-schema`
-package). Channel indices and names live only in `dataprep.channels`.
+Converted files are HDF5 in the [`sciml-data-schema`](https://github.com/kotserge/sciml-data-schema) format, pinned to `v0.3.0`.
+Channel indices and names live only in `dataprep.channels`.
 
 ## Heat pumps (`step1` to `step3`)
 

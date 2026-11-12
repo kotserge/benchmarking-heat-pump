@@ -65,7 +65,7 @@ requires-dist = [
     { name = "hydra-core", specifier = ">=1.3" },
     { name = "numpy", specifier = ">=1.24" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "sciml-data-schema", editable = "../../sciml-data-schema" },
+    { name = "sciml-data-schema", git = "https://github.com/kotserge/sciml-data-schema.git?tag=v0.3.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -388,22 +388,12 @@ wheels = [
 
 [[package]]
 name = "sciml-data-schema"
-version = "0.1.0"
-source = { editable = "../../sciml-data-schema" }
+version = "0.3.0"
+source = { git = "https://github.com/kotserge/sciml-data-schema.git?tag=v0.3.0#5b173008366d171993959ad394c5a62a913b4584" }
 dependencies = [
     { name = "h5py" },
     { name = "numpy" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.13" },
-    { name = "h5py", specifier = ">=3.10" },
-    { name = "numpy", specifier = ">=1.24" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
-]
-provides-extras = ["dev"]
 
 [[package]]
 name = "typing-extensions"

@@ -8,7 +8,7 @@ per-file checksums), and conversion streams one datapoint at a time. Two dataset
 
 ## Installation
 
-Needs `sciml-data-schema` checked out next to the repository (`docs/setup.md`).
+`uv sync` fetches `sciml-data-schema` from GitHub (`docs/setup.md`).
 
 ```bash
 uv sync             # or `just sync` from the repository root

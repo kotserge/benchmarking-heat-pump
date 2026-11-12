@@ -12,8 +12,7 @@
 #   WANDB         1 (default) also installs the ml wandb extra; 0 skips it
 #   SCRATCH_ROOT  see scripts/env.sh
 #
-# Exits 1 when no Python >= 3.12 is found, the sciml-data-schema sibling is missing, or
-# datasets/ or ml/runs/ is a non-empty real directory.
+# Exits 1 when no Python >= 3.12 is found or datasets/ or ml/runs/ is a non-empty real directory.
 #
 # References: adapted from sciml-template (sibling repository), scripts/setup.sh.
 set -euo pipefail
@@ -29,7 +28,6 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/env.sh"
 # Interpreter and uv _______
 
 locate_python
-require_schema_sibling
 bootstrap_uv "$PYTHON_BINARY"
 
 # Scratch layout _______

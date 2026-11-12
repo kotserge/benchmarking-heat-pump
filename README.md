@@ -19,9 +19,7 @@ the architectures and the metrics.
 
 ## Installation
 
-Needs uv, just and the `sciml-data-schema` package checked out next to this
-repository; [docs/setup.md](docs/setup.md) has the details, GPU nodes and the
-checks.
+Needs uv, just and git; [docs/setup.md](docs/setup.md) has the details, GPU nodes and the checks.
 
 ```bash
 just sync          # both environments, CPU torch (just sync cu128 on GPU nodes)

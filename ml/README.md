@@ -11,8 +11,8 @@ The task views (`steady`, `ar`), the architectures and the metrics: `docs/overvi
 
 ## Installation
 
-Needs `sciml-data-schema` checked out next to the repository (`docs/setup.md`). Pick exactly one
-torch extra:
+`uv sync` fetches `sciml-data-schema` from GitHub (`docs/setup.md`).
+Pick exactly one torch extra:
 
 ```bash
 uv sync --extra cpu                  # dev machines

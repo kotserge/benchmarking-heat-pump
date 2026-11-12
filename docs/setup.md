@@ -4,14 +4,8 @@
 
 - [uv](https://docs.astral.sh/uv/) and, on a workstation, [just](https://github.com/casey/just).
 - Python 3.12 (both projects pin it in `.python-version`).
-- The `sciml-data-schema` package checked out next to this repository; `data/` and `ml/` depend
-  on it as an editable path:
-
-  ```
-  <parent>/
-    benchmarking/          # this repository
-    sciml-data-schema/     # the shared HDF5 dataset format
-  ```
+- git and network access to GitHub: `data/` and `ml/` depend on [`sciml-data-schema`](https://github.com/kotserge/sciml-data-schema), the shared HDF5 dataset format, pinned to tag `v0.3.0` in their `pyproject.toml`; `uv sync` fetches it.
+  To bump it, change the `tag` in both `[tool.uv.sources]` entries and run `uv lock` in `data/` and `ml/`.
 
 - For the heat-pump test metrics: a DaRUS account authorized for the restricted test labels
   ([data/sources.md](data/sources.md)).
